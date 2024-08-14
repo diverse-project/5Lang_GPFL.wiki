@@ -29,7 +29,8 @@ The type of the first extension header is encoded between bits 48 and 56 of the 
 There exist twelve different types of extension headers of variable sizes, eight of which are displayed in a specific order. 
 Among these twelve extension headers, two can carry around fourteen options in an arbitrary order, each with a specific structure and variable size. To filter IPv6 packets effectively using $GPFL$, end-users must be aware of the offset, length, and potential values of each field within the extension headers and options. For end-users, $GPFL$ lacks first-class entity concepts that facilitate finding a specific extension header and its associated options.
 
-For instance, following the recommendations of the RFC 9288, end-users working on a laboratory network should allow packets that have an extension header of type [`Experimentation and Testing`](https://www.rfc-editor.org/info/rfc3692). This constraint can be expressed like that in $GPFL$: <a name="gpfl-expe-testing"></a>
+For instance, following the recommendations of the RFC 9288, end-users working on a laboratory network should allow packets that have an extension header of type [`Experimentation and Testing`](https://www.rfc-editor.org/info/rfc3692). This constraint can be expressed like that in $GPFL$: 
+<a name="gpfl-expe-testing">
 ```
 set(nextHeader, read(48, 8))
 set(nextEhStart, 320)
@@ -42,6 +43,7 @@ iter(nextHeader != 59,
     set(nextEhStart, ...) // variable size
 )
 ```
+</a>
 It is important to note that when writing this script, end-users have to be aware that the specific extension header can be in any position and must be found through an iteration over the extension headers contained in the packet.
 This iterating process over the extension headers requires to know: that the code of the type of `Experimentation and Testing` extension headers can be either 253 or 254; where to find the type of the next extension header; and the length of the current extension header (if it is not the one looked for) in order to skip it.
 
@@ -49,10 +51,12 @@ This iterating process over the extension headers requires to know: that the cod
 
 To work specifically with RFC 9288 recommendations, another DSL with a distinct abstraction is introduced. It is called $L^{EHO}$ for Extension Header and Options language. 
 $L^{EHO}$  enables the definition of policies solely based on the values of particular IPv6 fields. As for \gpfl, $L^{EHO}$ manipulates the concepts of packets, rules, and actions. $L^{EHO}$ ease the task of manipulating IPv6 packets thanks to the availability of first-class entities and associated concepts corresponding to each existing extension headers and options.
-For instance, [the policy expressed in $GPFL$ above](#gpfl-expe-testing) is directly expressed with the keyword `experimentation-testing` in $L^{EHO}$: <a name="leho-expe-testing"></a>
+For instance, [the policy expressed in $GPFL$ above](#gpfl-expe-testing) is directly expressed with the keyword `experimentation-testing` in $L^{EHO}$: 
+<a name="leho-expe-testing">
 ```
 allow experimentation-testing
-``` 
+```
+</a>
 To illustrate the benefits of $L^{EHO}$ for end-users, a simple policy following the default recommendations of RFC 9288 written in $GPFL takes about 130 lines ([source](https://github.com/diverse-project/5Lang\_GPFL/blob/gpfl/example/IPv6-RFC9288/default.gpfl)), while the same policy in $L^{EHO}$ only takes about 60 lines ([source](https://github.com/diverse-project/5Lang\_Leho/blob/main/example/Default\_RFC9288/default.leho)). It can be observed that $GPFL$ offers significant flexibility and covers a wide scope for defining policies for packet filtering, but it requires a deep understanding of the packet structure.
 For the subdomain of filtering packets according to the recommendations of RFC 9288, $L^{EHO}$ is more suitable than $GPFL$. With $L^{EHO}$, precise knowledge of the IPv6 packet structure is not required; familiarity with RFC 9288 is sufficient. Additionally, the concrete syntax of $GPFL$ is more difficult to grasp. When end-users work in line with RFC 9288, having a DSL specifically tailored to this subdomain, such as $L^{EHO}$, simplifies their task.
 
@@ -84,16 +88,20 @@ RFC 9288 recommends a default filtering policy for different types of networks t
 introduces network type as an explicit concept that can be directly manipulated while keeping the abstract concept of packets and actions of $GPFL$ and $L^{EHO}$.
 
 For instance, when working on a laboratory network whose filtering is compliant with RFC 9288, packets with an extension header of type `Experimentation and Testing` are accepted. But packets containing extension headers of type `Hop by Hop` with `Jumbo Payload` option are dropped by default.
-It can be described in $L^{EHO}$ with this script: <a name="leho-expe-testing-f"></a>
+It can be described in $L^{EHO}$ with this script:
+<a name="leho-expe-testing-f">
 ```
 allow experimentation-testing 
 discard hop-by-hop
         where option=jumbo-payload
 ```
-But $L^{N}$ only requires to know the network type. <a name="ln-lab"></a>
+</a>
+But $L^{N}$ only requires to know the network type.
+<a name="ln-lab">
 ```
 my network is a lab intermediate system
 ```
+</a>
 All the filtering will be done implicitly following the recommendation of the RFC 9288 as described in [the script written in $L^{EHO}$](#leho-expe-testing-f).
 
 ## Packet filtering Language based on Networks and interrelated Flows $L^{NF}$

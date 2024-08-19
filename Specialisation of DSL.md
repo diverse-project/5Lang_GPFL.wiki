@@ -1,9 +1,15 @@
-Our vision is to create a process that allow an end-user to leverage on the preexistence of a DSL addressing a large domain, like $GPFL$, to create a DSL that addresses a more specific activity with an abstraction close to the application domain, like $L^{EHO}$, relying only on their domain knowledge and basic SLE knowledge.
+Our vision is to create a process that allow an end-user to leverage on the preexistence of a DSL addressing a large domain, like $GPFL$, to create a DSL that addresses a more specific activity with an abstraction close to the application domain, like $L^{EHO}$, relying only on their domain knowledge and basic SLE knowledge. This process should be iterative, allowing stepwise construction of the DSLs discussed in [the case study](https://github.com/diverse-project/5Lang_GPFL/wiki/Case-Study#relationship-between-the-packet-filtering-dsls).
 
 ## Definition
 
-Figure TODO generalise an architecture of the creation of a DSL by adding abstraction, to be closer to the application domain, to a more generic DSL.  
-Since this process consist in creating a DSL to address a more specialised problem, we call it the **specialisation of DSL**:
+Following figure gives an overview of the architecture we envision.
+<p align="center">
+    <img src="./img/archi_example.svg"> 
+</p>
+Schema (a) generalise an architecture of the creation of DSL with iteration.
+Schema (b) gives an example of this architecture applied to the case study.  
+
+Since this process consist in creating a DSL by iteration to address a more specialised problem, we call it the  **specialisation of DSL**:
 
 > *(specialisation of DSL)* This process involves creating a new DSL $L^{S}$ from an existing DSL $L^{G}$ , where: (1) $L^{S}$ addresses a subset of the activities addressed by $L^{G}$ ; (2) the definition of $L^{S}$ relies heavily and mostly on $L^{G}$ .  
 We call “specialised DSL” a DSL created by specialisation.
@@ -14,10 +20,10 @@ Concepts expressed by the syntax of $L^{S}$ are usually more abstract than those
 A DSL created through specialisation allows addressing a subset of the activities that can be tackled by the original language, using a different syntax that includes new concepts designed to be more convenient to use for this specific subset of activities.
 By (2), we mean that $L^{S}$ is composed of: concepts reused from $L^{G}$; and new concepts whose semantics have been defined by expressing semantic equivalences with patterns made of $L^{G}$'s concepts.
 
-<!-- When discussing the specialisation of DSLs, it should not be confused with the reuse design pattern called \emph{specialisation} by Spinellis \cite{spinellisNotableDesignPatterns2001}. 
+When discussing the specialisation of DSLs, it should not be confused with the reuse design pattern called \emph{specialisation} by Spinellis \cite{spinellisNotableDesignPatterns2001}. 
 Spinellis' definition relies on a selection of constructs of the original DSL without the introduction of new ones. 
 It implies that the resulting DSL is a syntactic subset of the original DSL, i.e. any program in the resulting DSL is also a program of the original DSL. 
-Our definition of specialisation does not create a subset relationship between the specialised and original languages at the syntactic level, but rather at the (denotational) semantic level. -->
+Our definition of specialisation does not create a subset relationship between the specialised and original languages at the syntactic level, but rather at the (denotational) semantic level.
 
 Stating that $L^{S}$ is a subset of $L^{G}$ at the denotational semantic level means that $L^{S}$ can only express entities or create effects in the end-user's domain that can be expressed or created by $L^{G}$. 
 However, it does not mean that $L^{S}$ contains only a subset of $L^{G}$'s concepts. 
@@ -27,10 +33,17 @@ However, those new concepts in $L^{S}$ do have an equivalent in $L^{G}$, though 
 For example, any instance of a $L^{EHO}$'s IPv6 packet concept (a kind of record) can be represented by an instance of $GPFL$'s packet concept (a simple sequence of bits).
 New elements in $L^{S}$ support these concepts, with syntax and semantics defined using $L^{G}$ concepts to facilitate end-user definition.
 
+These notions with regard to the DSLs of the case study are shown in following figure.
+<p align="center">
+    <img src="./img/vision.svg"> 
+</p>
+
+Not to be forgotten, the specialisation process has to maintain tool support, as it is nowadays a feature expected by users. Thus tools have to adapt to the language specialisation. However, since developing such tooling is complex, and end-users do not have time and resources to learn how to do it, the tooling have to somewhat automatically adapt to the specialisation.
+
 The vision outlines the requirements that must be met for our specialisation approach to work effectively.
-To describe a specialisation, the end-user will provide an artefact written in a metalanguage of our creation that has to be accessible to a domain expert with no knowledge of SLE.
-A specialisation of tooling have to accompany the specialisation of syntax and semantics, as it is nowadays a feature expected by users.
-Due to the complexity of developing such tools and the time constraints of end-users, the tooling must automatically adapt to specialisation, and requires only minimal additional information that is accessible to domain experts.
+No matter the method used to define a specialisation, it has to be accessible to a domain expert with no knowledge of SLE.
+The specialisation of tooling should be automatic and require only minimal additional information that is accessible to domain experts.
+Lastly, a specialised DSL has to allow iteration of the specialisation process on the newly created specialised DSLs.
 
 ## Challenges
 
@@ -44,7 +57,7 @@ The question is: ***keeping a low-code approach, how will the end-user describe 
 To enable domain experts with minimal SLE knowledge to specialise DSLs, the definition of specialisation must rely on an ad hoc metalanguage of our creation. 
 This metalanguage allows defining the semantics of a specialised DSL by leveraging the concrete syntax of the DSL being specialised. 
 This is achieved by associating the syntax of the specialised DSL with a pattern consisting of statements from the original DSL.
-In our [case study](https://github.com/diverse-project/5Lang_GPFL/wiki/Case-Study), when creating $L^{EHO}$, end-users should be able to define the semantics of the concept used in [this script](https://github.com/diverse-project/5Lang_GPFL/wiki/Case-Study#gpfl-expe-testing) by expressing an equivalence with the pattern in [this script](leho-expe-testing). 
+In our [case study](https://github.com/diverse-project/5Lang_GPFL/wiki/Case-Study), when creating $L^{EHO}$, end-users should be able to define the semantics of the concept used in [this script](https://github.com/diverse-project/5Lang_GPFL/wiki/Case-Study#gpfl-expe-testing) by expressing an equivalence with the pattern in [this script](https://github.com/diverse-project/5Lang_GPFL/wiki/Case-Study#leho-expe-testing). 
 This metalanguage must follow a low-code approach to remain as user-friendly as possible for domain experts. Domain experts should only need to understand the syntax and concepts of the DSL they want to specialise, as well as the basic use of our metalanguage.
 
 ### Challenge 2 (C2): Promotion of concepts. 

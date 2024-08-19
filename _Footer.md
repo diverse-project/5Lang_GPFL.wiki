@@ -1,1 +1,0 @@
-Continue reading to [the vision of the specialisation of DSL](https://github.com/diverse-project/5Lang_GPFL/wiki/Specialisation-of-DSL).

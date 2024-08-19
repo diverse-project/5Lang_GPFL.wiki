@@ -47,7 +47,7 @@ Lastly, a specialised DSL has to allow iteration of the specialisation process o
 
 ## Challenges
 
-Our vision raises three challenges that are illustrated in Figure TODO and explained through this section.
+Our vision raises five challenges that are illustrated in the first figure of the architecture and explained through this section.
 
 ### Challenge 1 (C1): End-user artifact.
 The initial consideration pertains to the end-user task.

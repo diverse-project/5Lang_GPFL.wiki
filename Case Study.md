@@ -3,6 +3,7 @@ This case study that involves expressing network filtering policies compliant wi
 RFCs (Request For Comment) are documents containing technical specifications and organisational notes for the Internet. RFC 9288 enumerates recommendations for the filtering of IPv6 packets based on their extension headers and their associated options.  
 The recommendations in RFC 9288 are aimed at protecting different types of networks, which can be broadly categorised as: Internet Service Provider (ISP) networks, enterprise networks and laboratory networks. Those networks can be described by a set of data flows of different characteristics between devices identified by their IP addresses. 
 The RFC 9288 offers specific recommendations contingent upon the device on which the policy is installed, and the data flows occurring in those networks.
+For an easy overview of IPv6 packets and RFC 9288, go check the [IPv6 Cheat Sheet](https://github.com/diverse-project/5Lang_GPFL/wiki/IPv6-Cheat-Sheet)
 
 The end-users for our case study are network experts who wish to adhere to the standards set forth in RFC 9288. These individuals possess a fundamental understanding of programming and demonstrate proficiency in using Integrated Development Environments (IDEs) and related tools.
 
